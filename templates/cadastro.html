@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <h1>Cadastro de Aluno</h1>
+    <form action="/cadastrar" method="POST">
+        <label for="a_nome">NOME</label>
+        <input type="text" name="nome" id="a_nome" required>
+
+        <label for="a_sexo">SEXO</label>
+        <input type="text" name="sexo" id="a_sexo" required>
+
+        <label for="a_idade">IDADE</label>
+        <input type="number" name="idade" step="1" id="a_idade" required>
+
+        <label for="a_turma">TURMA</label>
+        <input type="text" name="turma" id="a_turma" required>
+
+        <label for="a_materia_favorita">MATERIA_FAVORITA</label>
+        <input type="text" name="materia_favorita" id="a_materia_favorita" required>
+
+        <label for="a_meio_transporte">MEIO DE TRANSPORTE</label>
+        <input type="text" name="meio_de_transporte" id="a_meio_transporte" required>
+
+        <label for="a_come_na_escola">COME NA ESCOLA</label>
+        <input type="text" name="come_na_escola" id="a_come_na_escola" required>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+</body>
+</html>

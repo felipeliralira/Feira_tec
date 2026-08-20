@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<div class="container">
+    <h2>Lista de Clientes</h2>
+    
+    <table class="tabela-clientes">
+        <thead>
+            <tr>
+                <th>CPF</th>
+                <th>Primeiro Nome</th>
+                <th>Sobrenome</th>
+                <th>Idade</th>
+                <th class="texto-centro">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+                <tr>
+                    <td>{{aluno.nome}}</td>
+                    <td>{{aluno.sexo}}</td>
+                    <td>{{aluno.idade}}</td>
+                    <td>{{aluno.turma}}</td>
+                    <td>{{aluno.materia}}</td>
+                    <td>{{aluno.transporte}}</td>
+                    <td class="texto-centro">{{aluno.come}}</td>
+                    <td class="texto-centro">
+                        <a href="{{ url_for('excluir', nome=aluno.nome) }}"
+                           class="btn-excluir"
+                           onclick="return confirm('Confirmar Exclusão?')">
+                           Excluir
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</html>
