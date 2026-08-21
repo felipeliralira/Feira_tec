@@ -3,34 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
-    <link rel="stylesheet" href="static/style.css">
+    <title>Cadastro de Aluno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='teste.css') }}">
 </head>
 <body>
-    <h1>Cadastro de Aluno</h1>
-    <form action="/cadastrar" method="POST">
-        <label for="a_nome">NOME</label>
-        <input type="text" name="nome" id="a_nome" required>
+    <div class="form-wrapper">
+        <div class="container animate-fade-in">
+            <div class="header-navigation">
+                <a href="/" class="btn-back">⬅ Voltar ao Painel</a>
+            </div>
+            
+            <h1>Cadastro de Aluno</h1>
+            <p>Preencha os dados abaixo para registrar o novo estudante.</p>
 
-        <label for="a_sexo">SEXO</label>
-        <input type="text" name="sexo" id="a_sexo" required>
+            <form action="/cadastrar" method="POST">
+                <div class="form-group">
+                    <label for="a_nome">Nome Completo</label>
+                    <input type="text" name="nome" id="a_nome" placeholder="Ex: João Silva" required>
+                </div>
 
-        <label for="a_idade">IDADE</label>
-        <input type="number" name="idade" step="1" id="a_idade" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="a_sexo">Sexo</label>
+                        <select name="sexo" id="a_sexo" required>
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Feminino</option>
+                        </select>
+                    </div>
 
-        <label for="a_turma">TURMA</label>
-        <input type="text" name="turma" id="a_turma" required>
+                    <div class="form-group">
+                        <label for="a_idade">Idade</label>
+                        <input type="number" name="idade" min="0" max="120" step="1" id="a_idade" placeholder="Ex: 17" required>
+                    </div>
+                </div>
 
-        <label for="a_materia_favorita">MATERIA_FAVORITA</label>
-        <input type="text" name="materia_favorita" id="a_materia_favorita" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="a_turma">Turma</label>
+                        <input type="text" name="turma" id="a_turma" placeholder="Ex: 3ºA" required>
+                    </div>
 
-        <label for="a_meio_transporte">MEIO DE TRANSPORTE</label>
-        <input type="text" name="meio_de_transporte" id="a_meio_transporte" required>
+                    <div class="form-group">
+                        <label for="a_materia_favorita">Matéria Favorita</label>
+                        <input type="text" name="materia_favorita" id="a_materia_favorita" placeholder="Ex: Matemática" required>
+                    </div>
+                </div>
 
-        <label for="a_come_na_escola">COME NA ESCOLA</label>
-        <input type="text" name="come_na_escola" id="a_come_na_escola" required>
+                <div class="form-group">
+                    <label for="a_meio_transporte">Meio de Transporte</label>
+                    <input type="text" name="meio_transporte" id="a_meio_transporte" placeholder="Ex: Ônibus, Carro, Van, Bicicleta..." required>
+                </div>
 
-        <button type="submit">Cadastrar</button>
-    </form>
+                <div class="form-group">
+                    <label for="a_come_na_escola">Almoça/Come na Escola?</label>
+                    <select name="come_na_escola" id="a_come_na_escola" required>
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">✨ Salvar Cadastro</button>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

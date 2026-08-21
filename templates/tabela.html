@@ -3,42 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabela</title>
-    <link rel="stylesheet" href="static/style.css">
+    <title>Lista de Alunos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='teste.css') }}">
 </head>
-<div class="container">
-    <h2>Lista de Clientes</h2>
-    
-    <table class="tabela-clientes">
-        <thead>
-            <tr>
-                <th>CPF</th>
-                <th>Primeiro Nome</th>
-                <th>Sobrenome</th>
-                <th>Idade</th>
-                <th class="texto-centro">Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for aluno in alunos %}
-                <tr>
-                    <td>{{aluno.nome}}</td>
-                    <td>{{aluno.sexo}}</td>
-                    <td>{{aluno.idade}}</td>
-                    <td>{{aluno.turma}}</td>
-                    <td>{{aluno.materia}}</td>
-                    <td>{{aluno.transporte}}</td>
-                    <td class="texto-centro">{{aluno.come}}</td>
-                    <td class="texto-centro">
-                        <a href="{{ url_for('excluir', nome=aluno.nome) }}"
-                           class="btn-excluir"
-                           onclick="return confirm('Confirmar Exclusão?')">
-                           Excluir
-                        </a>
-                    </td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
+<body>
+    <div class="table-wrapper">
+        <div class="container animate-fade-in">
+            <div class="header-navigation">
+                <a href="/" class="btn-back">⬅ Voltar ao Painel</a>
+            </div>
+            
+            <h2>Lista de Alunos</h2>
+            <p>Gerenciamento e controle de estudantes cadastrados.</p>
+            
+            <!-- Container que permite rolagem no celular se a tabela for muito larga -->
+            <div class="responsive-table-container">
+                <table class="tabela-clientes">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Sexo</th>
+                            <th>Idade</th>
+                            <th>Turma</th>
+                            <th>Matéria Favorita</th>
+                            <th>Meio de Transporte</th>
+                            <th class="texto-centro">Come na Escola</th>
+                            <th class="texto-centro">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for aluno in alunos %}
+                            <tr>
+                                <td class="font-bold">{{ aluno.nome }}</td>
+                                <td>{{ aluno.sexo }}</td>
+                                <td>{{ aluno.idade }} anos</td>
+                                <td><span class="badge-turma">{{ aluno.turma }}</span></td>
+                                <td>{{ aluno.materia_favorita }}</td>
+                                <td>{{ aluno.meio_transporte }}</td>
+                                <td class="texto-centro">
+                                    {% if aluno.come_na_escola.lower() == 'sim' %}
+                                        <span class="badge-status sim">Sim</span>
+                                    {% else %}
+                                        <span class="badge-status nao">Não</span>
+                                    {% endif %}
+                                </td>
+                                <td class="texto-centro">
+                                    <a href="{{ url_for('excluir', nome=aluno.nome) }}"
+                                       class="btn-excluir"
+                                       onclick="return confirm('Tem certeza que deseja excluir o aluno {{ aluno.nome }}?')">
+                                       🗑️ Excluir
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
 </html>

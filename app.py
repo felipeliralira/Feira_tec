@@ -70,7 +70,7 @@ def criarCadastro():
         curso.close()
         conexao.close()
 
-        return f"<h3> Aluno {nome} cadastrado com sucesso!</h3><a href='/'> Voltar</a>"
+        return render_template('sucesso.html', nome_aluno=nome)
         
     except mysql.connector.Error as err:
         return f"Erro ao conectar ao banco de dados: {err}"

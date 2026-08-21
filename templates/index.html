@@ -3,22 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro Alunos</title>
-    <link rel="stylesheet" href="static/style.css">
+    <title>Cadastro Alunos - Painel</title>
+    <!-- Usando o padrão Flask para caminhos de arquivos estáticos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='teste.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>Painel de Controle</h1>
-        <p>Selecione a ação desejada: </p>
-        <div class ="button-group">
-            <a href="/formulario" class = "btn-add">
-                Acessar Formulário
-            </a>
-            <a href="/alunos" class = "btn-remove">
-                Gerenciar Alunos
-            </a>
+    <div class="panel-wrapper">
+        <div class="container animate-fade-in">
+            <div class="header-icon">🎓</div>
+            <h1>Painel de Controle</h1>
+            <p>Selecione a ação desejada para iniciar o gerenciamento:</p>
+            
+            <div class="button-group">
+                <a href="/formulario" class="btn-add">
+                    <span class="icon">📝</span> Acessar Formulário
+                </a>
+                <a href="/alunos" class="btn-remove">
+                    <span class="icon">👥</span> Gerenciar Alunos
+                </a>
+            </div>
         </div>
     </div>
-   
 </body>
 </html>
