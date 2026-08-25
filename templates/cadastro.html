@@ -41,7 +41,12 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="a_turma">Turma</label>
-                        <input type="text" name="turma" id="a_turma" placeholder="Ex: 3ºA" required>
+                        <select name="turma" id="a_turma" required>
+                            <option value="" disabled selected>Selecione...</option>
+                            <option value="3TDS">3ºTDS</option>
+                            <option value="3A">3ºA</option>
+                            <option value="3B">3ºB</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
