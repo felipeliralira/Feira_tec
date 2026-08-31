@@ -27,18 +27,25 @@ def tabela_alunos():
         conexaoIndex = mysql.connector.connect(**bd_config)
         curso_index = conexaoIndex.cursor(dictionary=True)
 
+        # 1. Faz a contagem do total de alunos
+        curso_index.execute("SELECT COUNT(nome) AS total FROM alunos")
+        resultado_contagem = curso_index.fetchone()
+        # Como usamos dictionary=True, pegamos o valor pela chave 'total'
+        total_alunos = resultado_contagem['total'] if resultado_contagem else 0
+
+        # 2. Busca a lista completa de alunos (o que você já fazia)
         curso_index.execute("SELECT * FROM alunos")
-        #Variável que armazena os dados
         lista_alunos = curso_index.fetchall()
 
         curso_index.close()
         conexaoIndex.close()
 
-        return render_template('tabela.html', alunos=lista_alunos)
-
+        # 3. Enviamos o total_alunos para o HTML usar
+        return render_template('tabela.html', alunos=lista_alunos, total_alunos=total_alunos)
 
     except mysql.connector.Error as err:
         return f"Erro ao carregar a lista: {err}"
+
 
 
 @app.route('/cadastrar', methods=['POST'])

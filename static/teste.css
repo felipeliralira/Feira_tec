@@ -105,6 +105,18 @@ p {
     box-shadow: 0 6px 20px rgba(15, 118, 110, 0.4);
 }
 
+.btn-info {
+    background-color: #FF7F7F;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.btn-info:hover {
+    background-color: #FF0000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 118, 110, 0.4);
+}
+
 /* Animação suave ao carregar a página */
 @keyframes fadeIn {
     from {
